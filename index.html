@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#ffd1dc, #fff0f5);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    cursor: none;
+}
+
+/* loading screen */
+
+#loadingScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ffc0cb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #ff4f87;
+    z-index: 10;
+    animation: fadeOut 2s forwards;
+    animation-delay: 2.5s;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+.container {
+    z-index: 2;
+    display: none;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #ff4f87;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 180px;
+    width: 260px;
+}
+
+button {
+    font-size: 18px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yesBtn {
+    background: #ff69b4;
+    color: white;
+    left: 20px;
+    top: 70px;
+}
+
+#noBtn {
+    background: #ffb6c1;
+    color: white;
+    right: 20px;
+    top: 70px;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 1.6rem;
+    color: #ff4f87;
+    display: none;
+}
+
+/* falling hearts */
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* heart burst */
+
+.burst {
+    position: fixed;
+    font-size: 24px;
+    animation: burstAnim 1s forwards;
+}
+
+@keyframes burstAnim {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+
+/* sparkle cursor */
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 12px;
+    animation: sparkleFade 0.7s forwards;
+}
+
+@keyframes sparkleFade {
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen">
+    Loading love...
+</div>
+
+<div class="container" id="mainContent">
+    <h1>Dear, will you be my Valentine?❤️</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes💕</button>
+        <button id="noBtn">No😡</button>
+    </div>
+
+    <div id="message">
+        YAYY!!! I love you baby ummaaa💖
+    </div>
+</div>
+
+<script>
+
+// show content after loading
+setTimeout(() => {
+    document.getElementById("mainContent").style.display = "block";
+}, 2500);
+
+
+// moving no button
+const noBtn = document.getElementById("noBtn");
+
+function moveButton() {
+    const x = Math.random() * 200;
+    const y = Math.random() * 140;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+
+// yes button actions
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+yesBtn.addEventListener("click", (e) => {
+    message.style.display = "block";
+    startHeartRain();
+    heartBurst(e);
+    setTimeout(secretMessage, 3500);
+});
+
+
+// falling heart rain
+function startHeartRain() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💗";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 200);
+}
+
+
+// heart burst when yes pressed
+function heartBurst(e) {
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("burst");
+        heart.innerHTML = "💖";
+
+        const angle = Math.random() * 360;
+        const distance = 120;
+
+        const x = Math.cos(angle) * distance + "px";
+        const y = Math.sin(angle) * distance + "px";
+
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+        heart.style.setProperty("--x", x);
+        heart.style.setProperty("--y", y);
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+
+// secret popup
+function secretMessage() {
+    alert("REMINDER: my kundi belongs to you🍑👋");
+}
+
+
+// sparkle cursor trail
+document.addEventListener("mousemove", (e) => {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerHTML = "✨";
+
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 700);
+});
+
+</script>
+
+</body>
+</html>
